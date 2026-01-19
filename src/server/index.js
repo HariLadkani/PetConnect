@@ -2,9 +2,9 @@ const express = require("express");
 const path = require('path');
 const http = require('http');
 const cookieParser = require('cookie-parser');
-const petAuth = require('./petAuth');
-const { config } = require('./config');
-const setupSocket = require('./socket');
+const petAuth = require('./middleware/petAuth');
+const { config } = require('./config/config');
+const setupSocket = require('./handlers/socket');
 
 const petsRouter = require('./routes/pets');
 const authRouter = require('./routes/auth');
@@ -18,7 +18,7 @@ const hostname = process.env.HOST || "localhost";
 const app = express();
 app.use(express.json());
 app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, '../../public')));
 
 app.use('/api', petsRouter);
 app.use('/api', authRouter);

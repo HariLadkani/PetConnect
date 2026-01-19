@@ -2,10 +2,12 @@
   "name": "cs375-final-project",
   "version": "1.0.0",
   "description": "PetFinder",
-  "main": "server.js",
+  "main": "src/server/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node app/server.js"
+    "start": "node src/server/index.js",
+    "dev": "nodemon src/server/index.js",
+    "test": "jest",
+    "lint": "eslint src/"
   },
   "repository": {
     "type": "git",
